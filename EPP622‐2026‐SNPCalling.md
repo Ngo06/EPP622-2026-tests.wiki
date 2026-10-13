@@ -8,11 +8,11 @@ Welcome to the EPP622-2026-SNPCalling wiki!
 
 **Each command needs a comment.** What are you running and why? No need to be too long, but something like "Running FastQC to check the quality of the reads."
 
-Your Name: -
+Your Name: - Nandiny Ghosh
 
-Server: -
+Server: - ISAAC
 
-Repository URL: -
+Repository URL: - https://github.com/Ngo06/EPP622-2026-SNPCalling/
 
 ## Setup
 
