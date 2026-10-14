@@ -74,10 +74,10 @@ For each sample, report R1 + R2.
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | \- | \150 | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| A | 1609300 | 150 | Problem free |
+| B | 321860 | 150 | Low coverage|
+| C | 1609300 | 150 | Adapter and polyG issues|
+| D | 1609300 | 150 | low quality |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
