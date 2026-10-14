@@ -258,15 +258,51 @@ done
 
 ### Commands
 
-Comments 
+Installing bcftools and Setting up
+```
+conda install bioconda::bcftools
+mkdir bcftools
+cd bcftools/
+ln -s ../bwamem2/*.sorted.bam .
+ln -s ../bwamem2/*.sorted.bam.bai .
+```
+mpileup and call using bcftools
 
 ```
-commands
+or SAMPLE in Sample_B Sample_C Sample_D
+do
+    bcftools mpileup \
+      -f ../bwamem2/sacCer3.fa \
+      -a AD,ADF,ADR,DP,SP \
+      -q 5 \
+      -d 250 \
+      -Ou \
+      -o ${SAMPLE}.pileup.bcf \
+      ${SAMPLE}.sorted.bam
+
+    bcftools index ${SAMPLE}.pileup.bcf
+
+    bcftools view -r Chr1:10000-200000 ${SAMPLE}.pileup.bcf | tail
+
+    bcftools call \
+      -m \
+      -v \
+      -Ob \
+      -o ${SAMPLE}.raw.bcf \
+      ${SAMPLE}.pileup.bcf
+
+    bcftools index ${SAMPLE}.raw.bcf
+
+    bcftools view -r Chr1:10000-200000 ${SAMPLE}.raw.bcf | tail
+
+    bcftools stats ${SAMPLE}.raw.bcf > ${SAMPLE}.raw.stats.txt
+
+done
 ```
 
 ### Results
 
-bcftools stats report path and name: `_______`
+bcftools stats report path and name: `/lustre/isaac24/proj/UTK0505/nghosh2/test2/bcftools/multiqc_report.html`
 
 ## Step 5: Filtering (bcftools filter)
 
