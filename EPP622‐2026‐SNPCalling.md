@@ -15,7 +15,17 @@ Repository URL: - https://github.com/Ngo06/EPP622-2026-SNPCalling/
 Create directory and symbolically link provided files.
 
 ```bash
-commands
+cd /lustre/isaac24/proj/UTK0505/nghosh2
+mkdir test2
+cd test2/
+mkdir reads
+cd reads/
+cp /lustre/isaac24/proj/UTK0505/test2/reads/ .
+```
+The files can be copied to desired folder which I did for the first folder. But they can be symbolically linked also.
+
+```bash
+ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*gz
 ```
 
 ## Step 1: Quality Control (FastQC + MultiQC)
