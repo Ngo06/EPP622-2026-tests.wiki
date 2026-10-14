@@ -32,7 +32,7 @@ ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*gz
 
 ### Commands
 
-Running Quality check on the read files and generating multiqc reports
+Running Quality check on the read files with fastqc
 ```
 mkdir fastqc_output
 module load fastqc
@@ -42,7 +42,18 @@ do
     fastqc -t 2 "$file" -o /lustre/isaac24/proj/UTK0505/nghosh2/test2/fastqc_output; 
 done
 ```
+Running Multiqc to generate a compiled report
+```
+conda activate snps
+module avail multiqc
+which multiqc
+multiqc .
+```
+Secure copy the files in computer after getting to the appropriate folder in local computer
+```
+scp nghosh2@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/nghosh2/test2/fastqc_output/multiqc_report.html .
 
+```
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
 ```
