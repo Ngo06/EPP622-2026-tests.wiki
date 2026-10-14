@@ -74,10 +74,10 @@ For each sample, report R1 + R2.
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | 1609300 | 150 | Problem free |
-| B | 321860 | 150 | Low coverage|
-| C | 1609300 | 150 | Adapter and polyG issues|
-| D | 1609300 | 150 | low quality |
+| A | 1609300 | 241395000| Problem free |
+| B | 321860 | 48279000 | Low coverage|
+| C | 1609300 | 241395000 | Adapter and polyG issues|
+| D | 1609300 | 2413950000 | low quality |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
@@ -127,23 +127,53 @@ done | column -t
 
 This gives the total reads, then the total bases, then the average read length for each file.
 
-Alternative way following the instructions
+Better way following the instructions as we had polyG issue in one sample
 ```
+for R1 in *_R1.fastq.gz;
+do
+    basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
+    echo $R1
+    echo $basename
+
+    fastp \
+        --in1 ${basename}_R1.fastq.gz \
+        --out1 ${basename}_R1.trimmed.fastq.gz \
+        --in2 ${basename}_R2.fastq.gz \
+        --out2 ${basename}_R2.trimmed.fastq.gz \
+        --detect_adapter_for_pe \
+        --trim_poly_g \
+        --thread 2 \
+        --json ${basename}.fastp.json \
+        --html ${basename}.fastp.html
+done
+```
+make a new directory and move the trimmed files to that to run multiqc on them
+```
+mkdir new_trimmed
+cd new_trimmed/
+cd ..
+mv *.trimmed.fastq.gz new_trimmed/
+cd new_trimmed/
+for file in *trimmed.fastq.gz; 
+do     
+    fastqc -t 2 "$file" -o /lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/new_trimmed; 
+done
+multiqc .
 
 ### Results
 
-MultiQC report path and name: `lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/json/multiqc_report.html .` (before adding polyG trimming)
+MultiQC report path and name: `lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/json/multiqc_report.html` (before adding polyG trimming)
 
-MultiQC report path and name: `m` (after polyG trimming)
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/new_trimmed/multiqc_report.html` (after polyG trimming)
 
 For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
-| A | \- | \- | \- | \- |
-| B | \- | \- | \- | \- |
-| C | \- | \- | \- | \- |
-| D | \- | \- | \- | \- |
+| A | 1609300 | 1609300 | 150 | 150 |
+| B | 321860 | 321860 | 150 | 150 |
+| C | 1609300 | 1577258 | 150 | 125.9 |
+| D | 1609300 | 1609300 | 150 | 150 |
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
