@@ -74,7 +74,7 @@ For each sample, report R1 + R2.
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | \- | \- | \- |
+| A | \- | \150 | \- |
 | B | \- | \- | \- |
 | C | \- | \- | \- |
 | D | \- | \- | \- |
