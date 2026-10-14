@@ -129,7 +129,7 @@ This gives the total reads, then the total bases, then the average read length f
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/json/multiqc_report.html .`
 
 For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
 
