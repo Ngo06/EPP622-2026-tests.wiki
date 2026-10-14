@@ -127,9 +127,14 @@ done | column -t
 
 This gives the total reads, then the total bases, then the average read length for each file.
 
+Alternative way following the instructions
+```
+
 ### Results
 
-MultiQC report path and name: `lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/json/multiqc_report.html .`
+MultiQC report path and name: `lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/json/multiqc_report.html .` (before adding polyG trimming)
+
+MultiQC report path and name: `m` (after polyG trimming)
 
 For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
 
