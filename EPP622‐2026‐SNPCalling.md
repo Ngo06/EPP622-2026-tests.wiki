@@ -269,7 +269,7 @@ ln -s ../bwamem2/*.sorted.bam.bai .
 mpileup and call using bcftools
 
 ```
-or SAMPLE in Sample_B Sample_C Sample_D
+for SAMPLE in Sample_A Sample_B Sample_C Sample_D
 do
     bcftools mpileup \
       -f ../bwamem2/sacCer3.fa \
