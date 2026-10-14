@@ -159,7 +159,7 @@ do
     fastqc -t 2 "$file" -o /lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/new_trimmed; 
 done
 multiqc .
-
+```
 ### Results
 
 MultiQC report path and name: `lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/json/multiqc_report.html` (before adding polyG trimming)
