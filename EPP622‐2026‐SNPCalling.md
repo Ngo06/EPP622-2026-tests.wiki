@@ -32,10 +32,15 @@ ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*gz
 
 ### Commands
 
-Comments 
-
+Running Quality check on the read files and generating multiqc reports
 ```
-commands
+mkdir fastqc_output
+module load fastqc
+cd reads/
+for file in *fastq.gz; 
+do     
+    fastqc -t 2 "$file" -o /lustre/isaac24/proj/UTK0505/nghosh2/test2/fastqc_output; 
+done
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
