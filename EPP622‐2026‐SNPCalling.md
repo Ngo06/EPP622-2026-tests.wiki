@@ -85,7 +85,7 @@ WARNING: Because these reads are simulated, fastp fails to identify that they ne
 
 ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc on the results of fastqc of the trimmed files (and do not use the .json files from fastp).
 
-Ran fastp without poly-G tail triming. Will run again following the instructions.
+Ran fastp without poly-G tail triming and on .json files. Will run again following the instructions.
 ### Commands
 
 Running fastp to do read trimming
@@ -178,23 +178,81 @@ For each sample, report R1 + R2. Use the reference genome size above to calculat
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
 ### Commands
-Comments 
+Setup and indexing reference genome to do bwa-mem2
 
 ```
-commands
+mkdir bwamem2
+cd bwamem2/
+ln -s /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa
+which bwa-mem2
+bwa-mem2 index sacCer3.fa
 ```
+Linking the trimmed files and aligning them to reference genome with bwa-mem2
 
+```
+ln -s /lustre/isaac24/proj/UTK0505/nghosh2/test2/fastp/new_trimmed/*.trimmed.fastq.gz .
+
+for R1 in *_R1.trimmed.fastq.gz
+do
+    R2="${R1/_R1/_R2}"
+
+    SAMPLE="${R1##*/}"
+    SAMPLE="${SAMPLE%_R1.trimmed.fastq.gz}"
+
+    echo "$R1"
+    echo "$R2"
+    echo "$SAMPLE"
+
+    bwa-mem2 mem \
+        sacCer3.fa \
+        -t 2 \
+	$R1 \
+	$R2 \
+      | samtools sort \
+        -@ 2 \
+        -o $SAMPLE.sorted.bam \
+        -
+
+    samtools index "$SAMPLE.sorted.bam"
+
+done
+```
+generating statistics, alignment summaries and coverage
+
+```
+for bamfile in *bam
+do
+    # The ${VAR%pattern} syntax removes "pattern" from the END of the value.
+    SAMPLE=${bamfile%.sorted.bam}
+    echo $SAMPLE
+
+    samtools stats -@ 2 $bamfile > $SAMPLE.stats.txt
+    samtools flagstat -@ 2 $bamfile > $SAMPLE.flagstat.txt
+    samtools coverage $bamfile > $SAMPLE.coverage.txt
+
+done
+```
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/nghosh2/test2/bwamem2/multiqc_report.html`
 
 | Sample | % mapped | % properly paired | Mean depth |
 | --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| A | %100 | %100 | 20.00X |
+| B | %100 | %100 | 4.00X |
+| C | %100 | %100 | 16.44X |
+| D | %100 | %100 | 19.13X |
+
+To get one single mean depth for each sample, I used the following code taking help from AI, as I got confused here
+
+```
+for sample in A B C D
+do
+    echo -n "Sample_$sample: "
+    awk 'NR>1 {sum += $7 * ($3-$2+1); total += ($3-$2+1)} END {printf "%.2f X\n", sum/total}' Sample_${sample}.coverage.txt
+done
+```
 
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
