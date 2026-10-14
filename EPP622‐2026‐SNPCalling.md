@@ -85,14 +85,37 @@ WARNING: Because these reads are simulated, fastp fails to identify that they ne
 
 ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc on the results of fastqc of the trimmed files (and do not use the .json files from fastp).
 
+Ran fastp without poly-G tail triming. Will run again following the instructions.
 ### Commands
 
-Comments 
+Running fastp to do read trimming
 
 ```
-commands
+mkdir fastp
+cd fastp
+ln -s ../reads/*gz .
+ls -l
 ```
 
+```
+for R1 in *_R1.fastq.gz; 
+do     
+        basename=$(echo "$R1" | sed 's/_R1.fastq.gz//');     
+        echo $R1;    
+        echo $basename;      
+        fastp   --in1 ${basename}_R1.fastq.gz        
+                --out1 ${basename}_R1.trimmed.fastq.gz        
+                --in2 ${basename}_R2.fastq.gz       
+                --out2 ${basename}_R2.trimmed.fastq.gz       
+                --detect_adapter_for_pe         
+                --thread 2         
+                --json ${basename}.fastp.json        
+                --html ${basename}.fastp.html; 
+ done
+```
+```
+multiqc .
+```
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
 ```
