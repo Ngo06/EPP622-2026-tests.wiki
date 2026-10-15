@@ -314,27 +314,62 @@ Gentle: exclude variants with a QUAL less than 20 or less than 5 total read dept
 
 Stringent: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site level mapping quality (root mean square) of less than 40
 
-```bash
-#filtering gentle
-#filtering stringent
+To measure across all samples, we need to do call all together. We will list the bam files first
+```
+ls ../bwamem2/*bam > bam_list.txt
+```
+Then calling together and gentle filtering
+
+```
+bcftools mpileup \
+  -f ../bwamem2/sacCer3.fa \
+  -a AD,ADF,ADR,DP,SP \
+  -q 5 \
+  -b bam_list.txt \
+  -Ou | \
+bcftools call \
+  -m \
+  -v \
+  -Oz \
+  -o All_Samples.raw.vcf.gz
+
+bcftools stats All_Samples.raw.vcf.gz > All_Samples.raw.stats.txt
+
+bcftools filter -i 'TYPE="snp" & QUAL>=20 & INFO/DP>=5' \
+  -Oz \
+  -o All_Samples.gentle.vcf.gz \
+  All_Samples.raw.vcf.gz
 ```
 
-```bash
-# bcftools stats on gentle
-# bcftools stats on stringent
+stringent filtering
+```
+bcftools filter -i 'TYPE="snp" & QUAL>=30 & INFO/DP>=10 & INFO/MQ>=40' \
+  -Oz \
+  -o All_Samples.stringent.vcf.gz \
+  All_Samples.raw.vcf.gz
+```
+
+
+bcftools stats on gentle
+```
+bcftools stats All_Samples.gentle.vcf.gz > All_Samples.gentle.stats.txt
+```
+bcftools stats on stringent
+```
+bcftools stats All_Samples.stringent.vcf.gz > All_Samples.stringent.stats.txt
 ```
 
 ### Results
 
-bcftools stats report path and name for gentle filtering: `_______`
+bcftools stats report path and name for gentle filtering: `/lustre/isaac24/proj/UTK0505/nghosh2/test2/bcftools/All_Samples.gentle.stats.txt`
 
-bcftools stats report path and name: for stringent filtering: `_______`
+bcftools stats report path and name: for stringent filtering: `/lustre/isaac24/proj/UTK0505/nghosh2/test2/bcftools/All_Samples.stringent.stats.txt`
 
 | VCF | number of SNPs |
 | --- | --- |
-| raw | \- |
-| gentle | \- |
-| stringent | \- |
+| raw | 4920 |
+| gentle | 4869 |
+| stringent | 4774 |
 
 ## Step 6: Evaluation Against the Truth Set
 
