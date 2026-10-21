@@ -794,12 +794,13 @@ The four samples were filtered with strict parameters to remove false positive, 
 | FP | B (raw) | NC_001136.10 | 1072495 |
 | FP | D (raw) | NC_001136.10  | 95711 |
 
-For the first false negative, the true genotype was heterozygous (A/G) and the variant caller concluded that Sample B had a homozygous reference (A/A) genotype. The sequencing depth was only 2 and both high quality bases agree with the reference allele with no support given for the alternative G allele. The false negative genotype may be attributable to the low coverage, due to the lack of sequencing evidence for the true heterozygous variant.
+For the first false negative, the true genotype was heterozygous (A/G) and the variant caller concluded that Sample B had a homozygous reference (A/A) genotype. The sequencing depth was only 2 and both high quality bases agree with the reference allele with no support given for the alternative G allele. The false negative genotype may be attributable to the low coverage, due to the lack of sequencing evidence for the true heterozygous variant. For the second false negative, the real genotype of Sample D was A/A (1/1), which was not called.
+The analysis conducted by JBrowse revealed that the vast majority of reads were found to support the reference allele (G). This false negative is most likely due to good reference allele bias in aligned reads.
 
-FN1:
 <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/f36a6e06-0251-400a-ad51-74c3b9e847e9" />
 
-FN2:
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/83ec2846-8733-49a0-8dfc-f292359d02ea" />
+
 
 
 ## AI Analysis - Pipeline Audit
