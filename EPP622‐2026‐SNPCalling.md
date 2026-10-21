@@ -776,7 +776,13 @@ Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
+The number of reads in the samples was similar, with approximately 1.6 million reads in samples A, C, and D, compared to about 322,000 reads in sample B. This indicates that there was significantly less coverage of Sample B than of the other samples. The poor quality of the reads in the Sample C library was apparent, both in terms of the number of low quality bases and the need for extensive trimming, whereas the Sample D library was contaminated by adapters and poly-G bases. The read quality of the sample A was relatively good. Read count and read quality are factors in SNP calling. A lower read count equates to a lower sequencing depth, making it more difficult to identify true SNPs, particularly heterozygous SNPs. This accounts for the reason why the raw SNP evaluation showed the lowest recall for Sample B. The quality of reads may affect both alignment and base calling and result in false positive or false negative SNPs. It is therefore important both to have sufficient reads and to achieve good read quality for accurate SNP detection.
+
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
+
+Filtering can enhance the accuracy of SNP calling by eliminating the SNPs that may be false-positive due to sequencing errors, low mapping quality, or other technical problems. Filtering can also cause false negatives and lower recall rates, however, there are true SNPs that are removed. Our results show that the gentle filtering gave good combination of precision and recall. Sample A was of good quality for reading, so little precision was gained from filtering as the raw SNP calls for this sample were already a hundred percent accurate. However, sample B showed very low read coverage making it difficult to see genuine SNPs. All 23 false positives were filtered out, while only 3 true positives were lost, resulting in a higher F1 score of 0.9383. Raw SNP calls for Sample C were also very accurate, although it had been trimmed for poor quality reads. 2 false SNPs were filtered but some true SNPs were lost. Sample D was contaminated with adapter and poly-G sequences, which may cause sequencing or alignment mistakes. With gentle filtering, its false positives decreased from 15 to 1 and its true positives decreased from 169 to 160, but the F1 score was slightly improved.
+
+The four samples were filtered with strict parameters to remove false positive, at the cost of increasing false negatives, and decreasing recall and F1 scores. This demonstrates that filtering that does more filtering isn't always more filtering. Filtering can be very useful if there are many false positives, particularly if there is a possibility of sequencing or mapping errors resulting in false variants. But with low sequencing depth or when a large number of true variants is essential, excessive filtering can be detrimental. Overall, the results were better using gentle filtering for Samples B and D, and raw calls for Samples A and C.
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
 
@@ -793,12 +799,17 @@ Exact prompt: Write a complete short-read SNP calling pipeline for a haploid fun
 Minimum one paragraph each.
 
 > Three things it got right.
-
+Firstly, it did come up with the right flow of work pipeline. It mostly followed the steps we did in class, though it did some additional steps.
+Secondly, it gave right codes for fastq and fastp which are important initial steps. Finally, it did give idea on strict/stringent filtering.
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
+I don't understand why they used the Picard command or GATK dictionary. Secondly, I am confused about they why they marked duplicates before calling variants. Finally, why they did add some extra steps when we could do the work perfectly with general work flow.
 
 > How specifically would you assess the results of this pipeline for accuracy?
+I will see my results for the pipeline I learned from the class and I will compare that with this AI generated pipeline.
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
+The labs taught me how to understand each step of the SNP-calling pipeline, including quality control, read trimming, mapping, variant calling and filtering. This knowledge helped me evaluate whether the AI generated code used the correct commands, input files and filtering parameters. By comparing the raw, gently filtered and stringently filtered SNP sets, I could see how stricter filtering reduced false positives but also removed some true SNPs. Understanding precision, recall and F1 scores helped me evaluate the results rather than just assuming the AI generated code was correct. Altogether, the labs taught me that AI can help write code, but I still need to understand the workflow and verify the commands and interpret the results myself.
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
+In my opinion, it is the most valuable part. Otherwise it is quite impossible to understand what files to save, where can we find the files and how to run the codes and interpret the result. Also, without learning first, using AI can hinder the development of skill. So, to actually have that skill, it is important to learn first before using AI.
