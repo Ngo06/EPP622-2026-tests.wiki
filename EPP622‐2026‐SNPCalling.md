@@ -790,11 +790,16 @@ The four samples were filtered with strict parameters to remove false positive, 
 | FN/FP | Sample | Chromosome | Coordinate location |
 | --- | --- | --- | --- |
 | FN | B (gentle) | NC_001133.9 | 23715 |
-| FN | C (gentle) | NC_001133.9 | 160949 |
+| FN | D (gentle) | NC_001136.10 | 529051 |
 | FP | B (raw) | NC_001136.10 | 1072495 |
 | FP | D (raw) | NC_001136.10  | 95711 |
 
+For the first false negative, the true genotype was heterozygous (A/G) and the variant caller concluded that Sample B had a homozygous reference (A/A) genotype. The sequencing depth was only 2 and both high quality bases agree with the reference allele with no support given for the alternative G allele. The false negative genotype may be attributable to the low coverage, due to the lack of sequencing evidence for the true heterozygous variant.
+
+FN1:
 <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/f36a6e06-0251-400a-ad51-74c3b9e847e9" />
+
+FN2:
 
 
 ## AI Analysis - Pipeline Audit
