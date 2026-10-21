@@ -377,16 +377,38 @@ bcftools stats report path and name: for stringent filtering: `/lustre/isaac24/p
 
 Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision, recall and F1 for gently filtered and stringently filtered SNP sets.
 
-Example of how to run evaluate_snps_v4.py:
+linked evaluate_snps_v4.py and truth_snps.vcf to my working directory
 
-```bash
+```
+ln -s /lustre/isaac24/proj/UTK0505/test2/check/evaluate_snps_v4.py .
+ln -s /lustre/isaac24/proj/UTK0505/test2/check/truth_snps.vcf .
+```
+Using these precision, recall and F1 for raw, gently filtered and stringently filtered were found.
+```
 python3 evaluate_snps_v4.py \
-    --truth truth_snps.vcf --calls <yourvcffile> \
-    --all-samples --tag strict --outdir outdir
+--truth truth_snps.vcf \
+--calls All_Samples.gentle.vcf.gz \
+--all-samples \
+--tag gentle \
+--outdir gentle_evaluation
+
+```
+python3 evaluate_snps_v4.py \
+--truth truth_snps.vcf \
+--calls All_Samples.stringent.vcf.gz \
+--all-samples \
+--tag stringent \
+--outdir stringent_evaluation
+
 ```
 
 ```
-code
+python3 evaluate_snps_v4.py \
+--truth truth_snps.vcf \
+--calls All_Samples.raw.vcf.gz \
+--all-samples \
+--tag raw \
+--outdir raw_evaluation
 ```
 
 ## Directory structure
@@ -428,15 +450,16 @@ Minimum one paragraph each.
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
 
-Model used:
+Model used: UT verse: AI assistant
 
-Date generated:
+Date generated: 09/16/2026
 
-Exact prompt:
+Exact prompt: Write a complete short-read SNP calling pipeline for a haploid fungal genome, starting from paired FASTQ and ending at a filtered VCF. Please be accurate about it.
 
 Minimum one paragraph each.
 
 > Three things it got right.
+
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 
