@@ -794,6 +794,9 @@ The four samples were filtered with strict parameters to remove false positive, 
 | FP | B (raw) | NC_001136.10 | 1072495 |
 | FP | D (raw) | NC_001136.10  | 95711 |
 
+<img width="2938" height="1824" alt="image" src="https://github.com/user-attachments/assets/f36a6e06-0251-400a-ad51-74c3b9e847e9" />
+
+
 ## AI Analysis - Pipeline Audit
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
