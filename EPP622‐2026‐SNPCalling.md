@@ -776,15 +776,23 @@ Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
+```
 The number of reads in the samples was similar, with approximately 1.6 million reads in samples A, C, and D, compared to about 322,000 reads in sample B. This indicates that there was significantly less coverage of Sample B than of the other samples. The poor quality of the reads in the Sample C library was apparent, both in terms of the number of low quality bases and the need for extensive trimming, whereas the Sample D library was contaminated by adapters and poly-G bases. The read quality of the sample A was relatively good. Read count and read quality are factors in SNP calling. A lower read count equates to a lower sequencing depth, making it more difficult to identify true SNPs, particularly heterozygous SNPs. This accounts for the reason why the raw SNP evaluation showed the lowest recall for Sample B. The quality of reads may affect both alignment and base calling and result in false positive or false negative SNPs. It is therefore important both to have sufficient reads and to achieve good read quality for accurate SNP detection.
-
+```
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
-
+```
 Filtering can enhance the accuracy of SNP calling by eliminating the SNPs that may be false-positive due to sequencing errors, low mapping quality, or other technical problems. Filtering can also cause false negatives and lower recall rates, however, there are true SNPs that are removed. Our results show that the gentle filtering gave good combination of precision and recall. Sample A was of good quality for reading, so little precision was gained from filtering as the raw SNP calls for this sample were already a hundred percent accurate. However, sample B showed very low read coverage making it difficult to see genuine SNPs. All 23 false positives were filtered out, while only 3 true positives were lost, resulting in a higher F1 score of 0.9383. Raw SNP calls for Sample C were also very accurate, although it had been trimmed for poor quality reads. 2 false SNPs were filtered but some true SNPs were lost. Sample D was contaminated with adapter and poly-G sequences, which may cause sequencing or alignment mistakes. With gentle filtering, its false positives decreased from 15 to 1 and its true positives decreased from 169 to 160, but the F1 score was slightly improved.
 
 The four samples were filtered with strict parameters to remove false positive, at the cost of increasing false negatives, and decreasing recall and F1 scores. This demonstrates that filtering that does more filtering isn't always more filtering. Filtering can be very useful if there are many false positives, particularly if there is a possibility of sequencing or mapping errors resulting in false variants. But with low sequencing depth or when a large number of true variants is essential, excessive filtering can be detrimental. Overall, the results were better using gentle filtering for Samples B and D, and raw calls for Samples A and C.
-
+```
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
+```
+| FN/FP | Sample | Chromosome | Coordinate location |
+| --- | --- | --- | --- |
+| FN | B (gentle) | NC_001133.9 | 23715 |
+| FN | C (gentle) | NC_001133.9 | 160949 |
+| FP | B (raw) | NC_001136.10 | 1072495 |
+| FP | D (raw) | NC_001136.10  | 95711 |
 
 ## AI Analysis - Pipeline Audit
 
