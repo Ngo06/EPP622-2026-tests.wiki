@@ -801,13 +801,11 @@ The analysis conducted by JBrowse revealed that the vast majority of reads were 
 
 <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/83ec2846-8733-49a0-8dfc-f292359d02ea" />
 
-For the first false positive, for sample B at position 1072495 on the chromosome NC_001136.10, A/T (0/1) was called A/A (0/0). VCF call is a false positive as there is no SNP at this location.  
-Only one read aligned to the position was retrieved by JBrowse and instead of a reference A, a T was found.  
-Samttools pileup confirmed a depth of 1, and a low variant quality.  
-Hence, this is a false positive due to very low sequencing coverage and using only one supporting read.
+For the first false positive, for sample B at position 1072495 on the chromosome NC_001136.10, A/T (0/1) was called A/A (0/0). VCF call is a false positive as there is no SNP at this location. Only one read aligned to the position was retrieved by JBrowse and instead of a reference A, a T was found. Samttools pileup confirmed a depth of 1, and a low variant quality. Hence, this is a false positive due to very low sequencing coverage and using only one supporting read. Regarding the second false positive, Sample D was called heterozygous A/T (0/1) at position NC_001136.10:95711 in the sequence. There was a variant in the raw VCF but not the truth VCF, as seen in JBrowse. The pileup included 11 reference supporting bases, 5 alternative supporting bases and had a low variant quality score (8.54). Possible base quality and alignment-related problems are indicated by the negative base quality bias statistic (BQBZ=-3.15) and alignment-related mismatches. This is therefore more likely a false positive SNP call, due to weak variant confidence and possibly due to sequencing and/or alignment errors.
 
 <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/22741b35-9a84-4855-a734-e0aae9d7dd0c" />
 
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/a22a4b57-adb2-4982-acf0-92a30877ad93" />
 
 ## AI Analysis - Pipeline Audit
 
