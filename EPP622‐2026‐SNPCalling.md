@@ -786,14 +786,14 @@ Filtering can enhance the accuracy of SNP calling by eliminating the SNPs that m
 The four samples were filtered with strict parameters to remove false positive, at the cost of increasing false negatives, and decreasing recall and F1 scores. This demonstrates that filtering that does more filtering isn't always more filtering. Filtering can be very useful if there are many false positives, particularly if there is a possibility of sequencing or mapping errors resulting in false variants. But with low sequencing depth or when a large number of true variants is essential, excessive filtering can be detrimental. Overall, the results were better using gentle filtering for Samples B and D, and raw calls for Samples A and C.
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
-``'
+
 | FN/FP | Sample | Chromosome | Coordinate location |
 | --- | --- | --- | --- |
 | FN | B (gentle) | NC_001133.9 | 23715 |
 | FN | C (gentle) | NC_001133.9 | 160949 |
 | FP | B (raw) | NC_001136.10 | 1072495 |
 | FP | D (raw) | NC_001136.10  | 95711 |
-```
+
 ## AI Analysis - Pipeline Audit
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
