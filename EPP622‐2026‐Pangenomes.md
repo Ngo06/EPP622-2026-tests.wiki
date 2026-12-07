@@ -2,13 +2,11 @@ Your Name: - Nandiny Ghosh
 
 Server: - ISAAC_NG
 
-Repository URL: - 
+Repository URL: - https://github.com/Ngo06/EPP622-2026-tests/wiki/EPP622%E2%80%902026%E2%80%90Pangenomes
 
-## Structural Variant Study
+## Pangenomes
 
-Task: Re-do the Cher Brave SV workflow from lab, but against the whole genome instead of chromosome 9 alone, and interpret what changes.
-
-Creating directory and  files.
+Task: 
 
 ```
 /lustre/isaac24/proj/UTK0505/nghosh2/
