@@ -141,12 +141,12 @@ Summary of the graph statistics and parameters used
 | 95 | 5000 | 3056746 | 41609 | 55980 | 4 | 83646 | 2 |
 
 
-## Visualization in Bandage
+## Odgi Visualization 
 
-I am uploading the 2D viz directly, cause I am having trouble to control the size  of the graph in Bandage.
+I am uploading the 2D viz directly. Cause, I am having trouble in minimizing the size of the graph in Bandage.
 
 First assembly: p=85; s=1000; k=51; b=25000; 
-
+ 
 <img width="1500" height="500" alt="pggb_input fasta 8fd6314 96135de 979ad90 smooth final og lay draw" src="https://github.com/user-attachments/assets/28b6b6aa-e6e8-4bce-ad4a-38eccf2808fa" />
 
 Second assembly: p=85; s=5000; k=51; b=25000;
@@ -175,6 +175,31 @@ A screenshot from Bandage of a small portion of the last assembly:
 
 
 <img width="1500" height="500" alt="image" src="https://github.com/user-attachments/assets/40996bed-8c5a-409c-92b7-7e34958ae675" />
+
+## Persephone
+
+Indexing the genome segments
+
+```
+for f in *Ash*.fasta; do
+    samtools faidx "$f"
+done
+```
+
+Downloading the fasta files, the indexed files, the gff3 files to laptop
+
+```
+scp 'nghosh2@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/nghosh2/module4/test4_pangenome_data/*Ash*.fasta' .
+
+scp 'nghosh2@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/nghosh2/module4/test4_pangenome_data/*Ash*.fasta.fai' .
+
+scp 'nghosh2@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/nghosh2/module4/test4_pangenome_data/*.gff3' .
+
+```
+
+
+
+
 
 
 
