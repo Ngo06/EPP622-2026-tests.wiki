@@ -18,10 +18,13 @@ cp /lustre/isaac24/proj/UTK0505/test4_pangenome_data/*.gff3 .
 cp /lustre/isaac24/proj/UTK0505/test4_pangenome_data/*.fasta .
 ```
 
-## 
+## Concatenate and index the files
 
 ```
-cut -f1,2 /lustre/isaac24/proj/UTK0505/module3_data/reference_genome/AppSpring_1.0.0_Hap1.Chr.fasta.fai
+cat *fasta > pggb_input.fasta
+
+module load samtools
+samtools faidx pggb_input.fasta
 ```
 Making directory and setting up
 
