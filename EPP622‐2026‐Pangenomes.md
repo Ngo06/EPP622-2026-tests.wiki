@@ -143,7 +143,7 @@ Summary of the graph statistics and parameters used
 
 ## Visualization in Bandage
 
-I am uploading the 2D viz directly, cause I am having trouble to control the size  of the map in Bandage.
+I am uploading the 2D viz directly, cause I am having trouble to control the size  of the graph in Bandage.
 
 First assembly: p=85; s=1000; k=51; b=25000; 
 
@@ -169,6 +169,12 @@ Fifth assembly: p=95; s=1000; k=51; b=25000;
 Sixth assembly: p=95; s=5000; k=51; b=25000;
 
 <img width="1500" height="500" alt="pggb_input fasta 35d2267 96135de ef850fe smooth final og lay draw" src="https://github.com/user-attachments/assets/76178502-65f9-4b2b-b28b-4159909eca8d" />
+
+
+A screenshot from Bandage of a small portion of the last assembly:
+
+
+<img width="1500" height="500" alt="image" src="https://github.com/user-attachments/assets/40996bed-8c5a-409c-92b7-7e34958ae675" />
 
 
 
