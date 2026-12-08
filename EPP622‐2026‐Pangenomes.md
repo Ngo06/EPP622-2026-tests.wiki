@@ -145,15 +145,30 @@ Summary of the graph statistics and parameters used
 
 I am uploading the 2D viz directly, cause I am having trouble to control the size  of the map in Bandage.
 
-First assembly: p=85; s=1000; k=51; b=250000; 
+First assembly: p=85; s=1000; k=51; b=25000; 
 
 <img width="1500" height="500" alt="pggb_input fasta 8fd6314 96135de 979ad90 smooth final og lay draw" src="https://github.com/user-attachments/assets/28b6b6aa-e6e8-4bce-ad4a-38eccf2808fa" />
 
-Second assembly: p=85; s=5000; k=51; b=250000;
+Second assembly: p=85; s=5000; k=51; b=25000;
 
 <img width="1500" height="500" alt="pggb_input fasta 324bf28 96135de 979ad90 smooth final og lay draw" src="https://github.com/user-attachments/assets/14c709b7-e939-4298-ad7d-52ffa3043145" />
 
+Third assembly: p=90; s=1000; k=51; b=25000;
 
+
+<img width="1500" height="500" alt="pggb_input fasta c00a24d 96135de 8088a73 smooth final og lay draw" src="https://github.com/user-attachments/assets/efd29c05-75d4-4d34-84f8-8edd07273673" />
+
+Fourth assembly: p=90; s=5000; k=51; b=25000;
+
+<img width="1500" height="500" alt="pggb_input fasta bf3285f 96135de 8088a73 smooth final og lay draw" src="https://github.com/user-attachments/assets/1f7eed76-a4e6-427c-9fc4-d533ebacf8f6" />
+
+Fifth assembly: p=95; s=1000; k=51; b=25000;
+
+<img width="1500" height="500" alt="pggb_input fasta d7e839a 96135de ef850fe smooth final og lay draw" src="https://github.com/user-attachments/assets/f9036799-4096-4beb-9e16-2ec59bd3e2ed" />
+
+Sixth assembly: p=95; s=5000; k=51; b=25000;
+
+<img width="1500" height="500" alt="pggb_input fasta 35d2267 96135de ef850fe smooth final og lay draw" src="https://github.com/user-attachments/assets/76178502-65f9-4b2b-b28b-4159909eca8d" />
 
 
 
