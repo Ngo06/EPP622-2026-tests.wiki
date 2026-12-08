@@ -30,7 +30,14 @@ samtools faidx pggb_input.fasta
 Generating assemblies using contrast parameters
 
 ```
+conda activate apptainer
+
 vi 03_run_pggb.sh
+```
+
+Inside the text editor
+
+```
 
 #!/bin/bash
 
@@ -93,18 +100,43 @@ done
 
 ```
 
+To run it and check if it's running
 
 ```
-/lustre/isaac24/proj/UTK0505/nghosh2/module3/02_minimap2/CherBrave3.stats.txt
+sbatch 03_run_pggb.sh
+
+squeue -u nghosh2
+```
+After the run is done, to check I have the six .gfa files for the task
+
+```
+ls -lh PGGB_OUT*/*.final.gfa
 ```
 
-| Attribute| Count | 
-| --- | --- | 
-| Raw total sequences | 2,172,689 |
-| Reads mapped | 2,170,860 | 
-| Mapping rate | 99.2% |
-| Average read length | 14,866 bp | 
-| Average quality | 80.7 |
+Path to the task folder in which folders with the outputs are presents
+
+```
+/lustre/isaac24/proj/UTK0505/nghosh2/module4
+```
+Folder names of the six assemblies
+
+```
+ PGGB_OUT_p85_s1000_k51_b25000
+ PGGB_OUT_p85_s5000_k51_b25000
+ PGGB_OUT_p90_s1000_k51_b25000
+ PGGB_OUT_p90_s5000_k51_b25000
+ PGGB_OUT_p95_s1000_k51_b25000
+ PGGB_OUT_p95_s5000_k51_b25000
+```
+
+| Mapping identity (%) | Segment length (bp) | Total graph length (bp) | Nodes | Edges | Paths | Steps | Connected components |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 85 | 1000 | 3243839 | 29999 | 40388 | 4 | 61764 | 1 |
+| 85 | 5000 | 2919650 | 57394 | 77412 | 4 | 125884 | 1 |
+| 90 | 1000 | 3242592 | 30178 | 40635 | 4 | 62278 | 1 |
+| 90 | 5000 | 2933645 | 54916 | 74048 | 4 | 119917 | 1 |
+| 95 | 1000 | 3327701 | 22150 | 29822 | 4 | 44219 | 2 |
+| 95 | 5000 | 3056746 | 41609 | 55980 | 4 | 83646 | 2 |
 
 
 ## Step 3:
