@@ -6,25 +6,19 @@ Repository URL: - https://github.com/Ngo06/EPP622-2026-tests/wiki/EPP622%E2%80%9
 
 ## Pangenomes
 
-Task: 
+Task: To evaluate whether the structure of a specific region has changed by comparing linear alignments of these genomic regions.
+
+## Setup
 
 ```
-/lustre/isaac24/proj/UTK0505/nghosh2/
-mkdir 01_fastplong
-cd 01_fastplong
+cd /lustre/isaac24/proj/UTK0505/nghosh2/module4
+mkdir test4_pangenome_data
+cd test4_pangenome_data
+cp /lustre/isaac24/proj/UTK0505/test4_pangenome_data/*.gff3 .
+cp /lustre/isaac24/proj/UTK0505/test4_pangenome_data/*.fasta .
 ```
-## Step 1: Setup
 
-To start from the already-trimmed reads from the lab.
-
-```
-cp /lustre/isaac24/proj/UTK0505/module3_data/analyses/01_fastplong/CherBrave3.trimmed.fq.gz .
-
-```
-## Step 2: minimap2
-
-Mapping reads using the reference genome for whole genome provided.
-Making sure that the reference genome is not only for chromosome 9, but for whole genome.
+## 
 
 ```
 cut -f1,2 /lustre/isaac24/proj/UTK0505/module3_data/reference_genome/AppSpring_1.0.0_Hap1.Chr.fasta.fai
