@@ -27,7 +27,9 @@ module load samtools
 samtools faidx pggb_input.fasta
 ```
 
-## Generating assemblies using contrast parameters
+## PGGB
+
+Generating assemblies using contrast parameters
 
 ```
 conda activate apptainer
