@@ -215,7 +215,7 @@ The Minimap2 alignment between White ash_Chr17) and Carolina ash_Chr15) showed s
 
 <img width="1500" height="1000" alt="image" src="https://github.com/user-attachments/assets/7c356f00-f1f4-416f-856c-7623dd88cfc9" />
 
-Structural variant 3: The alignment between Carolina ash_Chr15) and Oregon ash_Chr08), I observed multiple red ribbons originating from approximately 90–100 kb in Carolina ash and connecting to different genomic positions in Oregon ash.
+Structural variant 3: The alignment between Carolina ash_Chr15 and Oregon ash_Chr08, I observed multiple red ribbons originating from approximately 90–100 kb in Carolina ash and connecting to different genomic positions in Oregon ash.
 This one-to-many alignment pattern suggests that a DNA sequence present in Carolina ash may have multiple homologous copies in Oregon ash.
 Therefore, I interpret this as a potential duplication. However, the presence of repetitive sequences or transposable elements could also explain this alignment pattern.
 
