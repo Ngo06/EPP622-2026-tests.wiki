@@ -26,59 +26,73 @@ cat *fasta > pggb_input.fasta
 module load samtools
 samtools faidx pggb_input.fasta
 ```
-Making directory and setting up
+
+Generating assemblies using contrast parameters
 
 ```
-mkdir 02_minimap2
-cd 02_minimap2/
-vi minimap2.qsh
-```
+vi 03_run_pggb.sh
 
-Code in vi for mapping 
-
-```
 #!/bin/bash
-#SBATCH --job-name=minimap2
+
+#SBATCH --job-name=pggb
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=8
-#SBATCH -A ISAAC-UTK0505
-#SBATCH --partition=campus
-#SBATCH --qos=campus
-#SBATCH --time=08:00:00
-#SBATCH --mem=60G
-#SBATCH --output=minimap2_%j.out
-#SBATCH --error=minimap2_%j.err
-#SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=nghosh2@vols.utk.edu
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --mem=150G
+#SBATCH -A ACF-UTK0011
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=3:00:00
+#SBATCH -o outfiles/%x_%A.out
+#SBATCH -e outfiles/%x_%A.err
 
-
-# Activate the conda environment
 eval "$(conda shell.bash hook)"
-conda activate svs
+conda activate apptainer
 
-# Run minimap2 on Cherokee Brave trimmed reads
-for FASTQ in /lustre/isaac24/proj/UTK0505/nghosh2/module3/01_fastplong/CherBrave3.trimmed.fq.gz
-do
+unset -f which
 
-  SAMPLE="${FASTQ##*/}"
-  SAMPLE="${SAMPLE%.trimmed.fq.gz}"
+cd /lustre/isaac24/proj/UTK0505/nghosh2/module4
 
-  minimap2 \
-  -a -x map-hifi \
-  -t 7 \
-  /lustre/isaac24/proj/UTK0505/module3_data/reference_genome/AppSpring_1.0.0_Hap1.Chr.mmi \
-  "$FASTQ" \
-  | samtools sort -@ 7 -m 6G -O BAM \
-  -o "$SAMPLE.bam"
+# Percent mapping identity
+P=(85 90 95)
 
-  samtools index "$SAMPLE.bam"
-  samtools stats "$SAMPLE.bam" > "$SAMPLE.stats.txt"
-  samtools coverage "$SAMPLE.bam" > "$SAMPLE.coverage.txt"
+# K-mer size
+K=(51)
 
+# Segment length
+S=(1000 5000)
+
+# Minimum block length
+B=(25000)
+
+for p in "${P[@]}"; do
+    for k in "${K[@]}"; do
+        for s in "${S[@]}"; do
+            for b in "${B[@]}"; do
+
+                echo "Running with parameters: -p $p, -s $s, -k $k, -l $b"
+
+                apptainer exec -e -B "$PWD" \
+                    "${PWD}/test4_pangenome_data/pggb_0.7.4--h9ee0642_0.sif" \
+                    pggb \
+                    -i test4_pangenome_data/pggb_input.fasta \
+                    -o PGGB_OUT_p${p}_s${s}_k${k}_b${b} \
+                    -n 4 \
+                    -t 20 \
+                    -p "$p" \
+                    -s "$s" \
+                    -k "$k" \
+                    -l "$b" \
+                    -S \
+                    -m
+
+            done
+        done
+    done
 done
+
 ```
 
-Link to stats file
 
 ```
 /lustre/isaac24/proj/UTK0505/nghosh2/module3/02_minimap2/CherBrave3.stats.txt
