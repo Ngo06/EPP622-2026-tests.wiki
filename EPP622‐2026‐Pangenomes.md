@@ -143,6 +143,7 @@ Summary of the graph statistics and parameters used
 
 ## Visualization in Bandage
 
+<img width="3250" height="1000" alt="pggb_input fasta 8fd6314 96135de 979ad90 smooth final og lay draw" src="https://github.com/user-attachments/assets/28b6b6aa-e6e8-4bce-ad4a-38eccf2808fa" />
 
 
 ### Reflections
